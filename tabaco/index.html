@@ -209,6 +209,8 @@ video{width:100%;border-radius:12px;background:#000;max-height:60vh}
   <input id="n-nome" maxlength="60">
   <label for="n-qtd">Quantidade</label>
   <input id="n-qtd" inputmode="numeric" pattern="[0-9]*">
+  <label for="n-pcm">PCM / preço (€)</label>
+  <input id="n-pcm" inputmode="decimal" placeholder="ex.: 5,50">
   <div class="fim"><button class="btn" id="n-cancel">Cancelar</button><button class="btn principal" id="n-ok">Guardar</button></div>
 </dialog>
 
@@ -382,7 +384,7 @@ function procurar(txt, vivo){
     if (a){ bip(true); $("res").innerHTML = ""; return escolher(a); }
     if (k.length >= 6){
       bip(false); escolher(null);
-      $("n-cb").value = txt.replace(/\D/g, ""); $("n-nome").value = ""; $("n-qtd").value = "";
+      $("n-cb").value = txt.replace(/\D/g, ""); $("n-nome").value = ""; $("n-qtd").value = ""; $("n-pcm").value = "";
       toast("Código " + txt + " não está no catálogo desta loja.");
       return $("d-novo").showModal();
     }
@@ -530,13 +532,15 @@ $("func").addEventListener("change", e => {
 });
 
 // ---- artigo fora da lista (ex.: novo no mercado, ainda sem ficha na loja) ----
-$("b-novo").addEventListener("click", () => { $("n-cb").value = ""; $("n-nome").value = ""; $("n-qtd").value = ""; $("d-novo").showModal(); });
+$("b-novo").addEventListener("click", () => { $("n-cb").value = ""; $("n-nome").value = ""; $("n-qtd").value = ""; $("n-pcm").value = ""; $("d-novo").showModal(); });
 $("n-cancel").addEventListener("click", () => $("d-novo").close());
 $("n-ok").addEventListener("click", () => {
   const b = $("n-cb").value.replace(/\D/g, ""), nome = $("n-nome").value.trim(), q = num($("n-qtd").value);
   if (!nome) return toast("Escreve o nome.");
   if (!q) return toast("Escreve a quantidade.");
-  const a = {c: "x" + (b || Date.now()), d: nome, b, s: "Fora da lista", p: 0};
+  const t = $("n-pcm").value.replace(/[\s€]/g, "").replace(",", "."), p = t ? Number(t) : 0;
+  if (t && !(p > 0 && p < 10000)) return toast("PCM inválido.");
+  const a = {c: "x" + (b || Date.now()), d: nome, b, s: "Fora da lista", p};
   estado.extras.push(a); guardar("tab:extras:" + estado.loja, [...ler("tab:extras:" + estado.loja, []), a]);
   estado.linhas[a.c] = {q, t: Date.now()}; estado.enviado = false;
   reindexar(); guardarEstado(); $("d-novo").close(); desenhar(); $("leitura").focus();
@@ -650,7 +654,7 @@ function csv(){
   const L = ["codbarras;codigo;qtd;pcm"], todos = artigos();
   for (const c of Object.keys(estado.linhas)){
     const a = todos.find(x => String(x.c) === c); if (!a) continue;
-    // pcm = PVP do artigo (preço final de venda), para o inventário ficar valorizado a PVP; fora da lista (PVP 0) fica vazio
+    // pcm = PVP do artigo (preço final de venda), para o inventário ficar valorizado a PVP; fora da lista é o PCM escrito à mão (vazio se não se escreveu)
     L.push([a.b || "", String(a.c).startsWith("x") ? "" : a.c, estado.linhas[c].q, a.p ? a.p.toFixed(2).replace(".", ",") : ""].join(";"));
   }
   return L.join("\r\n") + "\r\n";
