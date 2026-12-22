@@ -1,5 +1,5 @@
 // Funciona sem rede. Mudar VERSAO quando se publica uma versão nova. Só apaga caches com o seu prefixo (nt-).
-const PREFIXO = "nt-", VERSAO = PREFIXO + "v2";
+const PREFIXO = "nt-", VERSAO = PREFIXO + "v3";
 const FICHEIROS = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png"];
 self.addEventListener("install", e => e.waitUntil(caches.open(VERSAO).then(c => c.addAll(FICHEIROS)).then(() => self.skipWaiting())));
 self.addEventListener("activate", e => e.waitUntil(

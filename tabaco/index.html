@@ -109,7 +109,7 @@ video{width:100%;border-radius:12px;background:#000;max-height:60vh}
 </head>
 <body>
 <header>
-  <h1>Contagem de tabaco</h1>
+  <h1><span>Contagem de tabaco</span><span class="tit-btns"><button id="b-modo" title="Trocar entre a versão da pistola CK65 e a do telemóvel" aria-label="Versão da app: tocar para trocar entre CK65 e telemóvel"></button></span></h1>
   <div class="controlos">
     <select id="loja" aria-label="Loja">
       <option value="1">Loja 1 · Raimundo</option>
@@ -191,7 +191,7 @@ video{width:100%;border-radius:12px;background:#000;max-height:60vh}
     <button class="btn" id="b-voz" aria-label="Comando de voz" aria-pressed="false" hidden>🎤<small>Voz</small></button>
   </div>
   <div><div class="num" id="r-total">0 maços</div><div class="sub" style="text-align:left" id="r-valor">0 €</div></div>
-  <div class="sub" id="r-art">0 artigos</div><button id="b-modo" title="Trocar entre a versão da pistola CK65 e a do telemóvel" aria-label="Versão da app: tocar para trocar entre CK65 e telemóvel"></button><button id="b-teclado" aria-pressed="false" title="Teclado do ecrã" aria-label="Teclado do ecrã: desligado">⌨ OFF</button>
+  <div class="sub" id="r-art">0 artigos</div><button id="b-teclado" aria-pressed="false" title="Teclado do ecrã" aria-label="Teclado do ecrã: desligado">⌨ OFF</button>
 </div>
 <div class="toast" id="toast" role="status"></div>
 
@@ -768,7 +768,7 @@ body.ck65 .linha input{min-height:32px;font-size:.9rem;border-radius:6px;padding
 body.ck65 .linha .x{min-height:30px;min-width:30px;font-size:.9rem}
 body.ck65 main{padding:2px 8px}
 body.ck65 .controlos{gap:4px}
-body.ck65 header h1{display:none}
+body.ck65 header h1{font-size:.9rem;margin:0 0 4px}
 body.ck65 header{padding:4px 8px 6px}
 body.ck65 .aviso{padding:0 8px;font-size:.7rem;line-height:1.2}
 body.ck65 h3{margin:2px 0 0;font-size:.7rem}
@@ -780,7 +780,11 @@ body.ck65 .controlos #leitura{height:32px;font-size:.85rem}
 body.ck65 .sel .qtd input{min-height:44px;font-size:1.2rem}
 body.ck65 .sel .qtd .btn, body.ck65 .sel .vol .btn{min-height:40px;font-size:.85rem}
 body.ck65 .sel .vol input{min-height:40px;font-size:1rem}
-#b-teclado,#b-modo{min-height:32px;min-width:32px;padding:0 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--muted);font:inherit;font-size:.75rem;margin-left:8px}
+#b-teclado{min-height:32px;min-width:32px;padding:0 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--muted);font:inherit;font-size:.75rem;margin-left:8px}
+header h1{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tit-btns{display:flex;gap:6px;align-items:center}
+#b-modo{min-height:32px;border-radius:16px;border:2px solid rgba(255,255,255,.7);background:transparent;color:var(--brand-ink);font:inherit;font-size:.9rem;font-weight:600;padding:0 12px}
+body.ck65 #b-modo{min-height:28px;font-size:.8rem}
 #b-teclado[aria-pressed="true"]{background:var(--ok);color:#fff;border-color:var(--ok)}
 body:not(.ck65) #b-teclado{display:none}
 </style>
